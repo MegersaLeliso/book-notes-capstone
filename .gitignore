@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Secrets — keep credentials out of git (commit .env.example instead)
+.env
+.env.*
+!.env.example
+
+# Logs & OS / editor clutter
+npm-debug.log*
+*.log
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,89 @@
+<%#
+  Add/edit form shared by new.ejs and edit.ejs.
+  Locals: form (values to show), errors ({ field: message }), action, submitLabel.
+  Values are re-filled from `form` after a failed submit, so nothing typed is lost.
+%>
+<% const err = (field) => errors && errors[field]; %>
+<% const describedBy = (field, hint) => [hint, err(field) ? field + '-error' : ''].filter(Boolean).join(' '); %>
+
+<form class="book-form" action="<%= action %>" method="POST" novalidate>
+  <fieldset class="lookup">
+    <legend>Find it on Open Library <span class="optional">(optional)</span></legend>
+    <p class="hint" id="lookup-hint">
+      Enter an ISBN or Open Library ID and press <strong>Look up</strong> to fill in the title, author and cover.
+      If you leave the title or author blank, they're filled in when you save.
+    </p>
+
+    <div class="field-row">
+      <div class="field <%= err('isbn') ? 'field--invalid' : '' %>">
+        <label for="isbn">ISBN</label>
+        <input id="isbn" name="isbn" type="text" inputmode="numeric" autocomplete="off"
+               maxlength="20" placeholder="e.g. 978-0-7352-1129-2" value="<%= form.isbn %>"
+               aria-describedby="<%= describedBy('isbn', 'lookup-hint') %>" <%- err('isbn') ? 'aria-invalid="true"' : '' %>>
+        <% if (err('isbn')) { %><p class="field__error" id="isbn-error"><%= err('isbn') %></p><% } %>
+      </div>
+
+      <div class="field <%= err('olid') ? 'field--invalid' : '' %>">
+        <label for="olid">Open Library ID</label>
+        <input id="olid" name="olid" type="text" autocomplete="off" maxlength="200"
+               placeholder="e.g. OL17930368W" value="<%= form.olid %>"
+               aria-describedby="<%= describedBy('olid', 'lookup-hint') %>" <%- err('olid') ? 'aria-invalid="true"' : '' %>>
+        <% if (err('olid')) { %><p class="field__error" id="olid-error"><%= err('olid') %></p><% } %>
+      </div>
+
+      <button type="button" class="button button--secondary" id="lookup-button" hidden>Look up</button>
+    </div>
+
+    <div class="lookup__result" id="lookup-result" aria-live="polite"></div>
+  </fieldset>
+
+  <div class="field-row">
+    <div class="field <%= err('title') ? 'field--invalid' : '' %>">
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" maxlength="255" value="<%= form.title %>"
+             aria-describedby="<%= describedBy('title') %>" <%- err('title') ? 'aria-invalid="true"' : '' %>>
+      <% if (err('title')) { %><p class="field__error" id="title-error"><%= err('title') %></p><% } %>
+    </div>
+
+    <div class="field <%= err('author') ? 'field--invalid' : '' %>">
+      <label for="author">Author</label>
+      <input id="author" name="author" type="text" maxlength="255" value="<%= form.author %>"
+             aria-describedby="<%= describedBy('author') %>" <%- err('author') ? 'aria-invalid="true"' : '' %>>
+      <% if (err('author')) { %><p class="field__error" id="author-error"><%= err('author') %></p><% } %>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field <%= err('rating') ? 'field--invalid' : '' %>">
+      <label for="rating">How strongly I recommend it</label>
+      <select id="rating" name="rating" required
+              aria-describedby="<%= describedBy('rating') %>" <%- err('rating') ? 'aria-invalid="true"' : '' %>>
+        <option value="" <%= form.rating === '' ? 'selected' : '' %>>Choose 1–10…</option>
+        <% for (let r = 10; r >= 1; r--) { %>
+          <option value="<%= r %>" <%= String(r) === form.rating ? 'selected' : '' %>><%= r %><%= r === 10 ? ' (must read)' : r === 1 ? ' (skip it)' : '' %></option>
+        <% } %>
+      </select>
+      <% if (err('rating')) { %><p class="field__error" id="rating-error"><%= err('rating') %></p><% } %>
+    </div>
+
+    <div class="field <%= err('date_read') ? 'field--invalid' : '' %>">
+      <label for="date_read">Date read</label>
+      <input id="date_read" name="date_read" type="date" required max="<%= today %>" value="<%= form.date_read %>"
+             aria-describedby="<%= describedBy('date_read') %>" <%- err('date_read') ? 'aria-invalid="true"' : '' %>>
+      <% if (err('date_read')) { %><p class="field__error" id="date_read-error"><%= err('date_read') %></p><% } %>
+    </div>
+  </div>
+
+  <div class="field <%= err('notes') ? 'field--invalid' : '' %>">
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="12" maxlength="20000"
+              placeholder="What do you want to remember? One idea per line works well."
+              aria-describedby="<%= describedBy('notes') %>" <%- err('notes') ? 'aria-invalid="true"' : '' %>><%= form.notes %></textarea>
+    <% if (err('notes')) { %><p class="field__error" id="notes-error"><%= err('notes') %></p><% } %>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="button"><%= submitLabel %></button>
+    <a href="/" class="button button--ghost">Cancel</a>
+  </div>
+</form>

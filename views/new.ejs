@@ -1,0 +1,8 @@
+<%- include('partials/header', { pageTitle: 'Add a book' }) %>
+
+<h1>Add a book</h1>
+<%- include('partials/messages', { errorMessage: formError }) %>
+
+<%- include('partials/book-form', { form, errors, action: '/books', submitLabel: 'Add book' }) %>
+
+<%- include('partials/footer') %>

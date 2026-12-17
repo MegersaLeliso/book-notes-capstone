@@ -1,0 +1,25 @@
+<%- include('partials/header', { pageTitle: 'Edit ' + book.title }) %>
+
+<div class="edit-heading">
+  <%- include('partials/cover', { book, size: 'small' }) %>
+  <div>
+    <h1>Edit “<%= book.title %>”</h1>
+    <p class="muted">Added <%= book.created_at.toLocaleDateString('en-US', { dateStyle: 'medium' }) %>
+      <% if (book.updated_at - book.created_at > 1000) { %> · last updated <%= book.updated_at.toLocaleDateString('en-US', { dateStyle: 'medium' }) %><% } %>
+    </p>
+  </div>
+</div>
+
+<%- include('partials/messages', { errorMessage: formError }) %>
+
+<%- include('partials/book-form', { form, errors, action: '/books/' + book.id + '/edit', submitLabel: 'Save changes' }) %>
+
+<section class="danger-zone" aria-labelledby="danger-heading">
+  <h2 id="danger-heading">Delete this book</h2>
+  <p>This permanently removes the book and its notes.</p>
+  <form action="/books/<%= book.id %>/delete" method="POST" data-confirm="Delete “<%= book.title %>”? This can’t be undone.">
+    <button type="submit" class="button button--danger">Delete book</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

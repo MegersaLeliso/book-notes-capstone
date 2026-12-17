@@ -1,0 +1,10 @@
+<%# Success / warning / error banners. role="status" and role="alert" are announced by screen readers. %>
+<% if (typeof notice !== 'undefined' && notice) { %>
+  <p class="message message--success" role="status"><%= notice %></p>
+<% } %>
+<% if (typeof warning !== 'undefined' && warning) { %>
+  <p class="message message--warning" role="status"><%= warning %></p>
+<% } %>
+<% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+  <p class="message message--error" role="alert"><%= errorMessage %></p>
+<% } %>

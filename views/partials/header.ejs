@@ -1,0 +1,28 @@
+<%#
+  Shared page header. Usage: include('partials/header', { pageTitle: '…' })
+  Dynamic values are printed with the escaping output tag (percent-equals),
+  which HTML-escapes them and prevents XSS.
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle ? pageTitle + ' · ' : '' %>Book Notes</title>
+  <meta name="description" content="Books I've read, with my ratings and notes.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/">📚 Book Notes</a>
+      <nav aria-label="Main">
+        <a href="/" <%- currentPath === '/' ? 'aria-current="page"' : '' %>>All books</a>
+        <a class="button button--small" href="/books/new" <%- currentPath === '/books/new' ? 'aria-current="page"' : '' %>>+ Add a book</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">

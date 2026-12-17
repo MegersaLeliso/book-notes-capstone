@@ -1,0 +1,28 @@
+{
+  "name": "book-notes-capstone",
+  "version": "1.0.0",
+  "description": "Book notes app inspired by sive.rs/book — Express, PostgreSQL, EJS and the Open Library API",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js",
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "db:setup": "node db-setup.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

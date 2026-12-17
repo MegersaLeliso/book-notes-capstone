@@ -1,0 +1,75 @@
+<%- include('partials/header', { pageTitle: '' }) %>
+
+<section class="intro">
+  <h1>Books I've read</h1>
+  <p>
+    Notes on the books I've finished, so I remember what mattered.
+    Each one has the date I read it and how strongly I recommend it (10 = must read).
+  </p>
+</section>
+
+<%- include('partials/messages', { notice, warning, errorMessage: dbError }) %>
+
+<% if (!dbError) { %>
+  <%# Sorting controls: plain links, so they work without JavaScript and can be bookmarked. %>
+  <nav class="sort" aria-label="Sort books">
+    <span class="sort__label">Sort by:</span>
+    <% Object.entries(sortOptions).forEach(([key, option]) => { %>
+      <a href="/?sort=<%= key %>" class="sort__link" <%- key === sort ? 'aria-current="true"' : '' %>><%= option.label %></a>
+    <% }) %>
+    <span class="sort__count"><%= books.length %> <%= books.length === 1 ? 'book' : 'books' %></span>
+  </nav>
+
+  <% if (books.length === 0) { %>
+    <div class="empty">
+      <p>No books yet.</p>
+      <a class="button" href="/books/new">Add your first book</a>
+    </div>
+  <% } else { %>
+    <ol class="book-list">
+      <% books.forEach((book) => { %>
+        <li class="book" id="book-<%= book.id %>">
+          <%- include('partials/cover', { book, size: 'medium' }) %>
+
+          <article class="book__body">
+            <h2 class="book__title"><%= book.title %></h2>
+            <p class="book__author">by <%= book.author %></p>
+
+            <p class="book__meta">
+              <span>Date read: <time datetime="<%= book.date_read %>"><%= book.dateReadLabel %></time></span>
+              <span class="rating" title="How strongly I recommend it">
+                <span>Recommend: <strong><%= book.rating %></strong>/10</span>
+                <span class="rating__bar" aria-hidden="true"><span style="width: <%= book.rating * 10 %>%"></span></span>
+              </span>
+              <% if (book.isbn) { %><span>ISBN: <%= book.isbn %></span><% } %>
+            </p>
+
+            <% if (book.notes) { %>
+              <%# Long notes collapse behind <details> to keep the list scannable. %>
+              <% if (book.notes.length > 400) { %>
+                <details class="book__notes">
+                  <summary><span class="notes-preview"><%= book.notes.slice(0, 280).trimEnd() %>…</span> <span class="read-more">Read all notes</span></summary>
+                  <div class="notes-full"><%= book.notes %></div>
+                </details>
+              <% } else { %>
+                <div class="book__notes"><%= book.notes %></div>
+              <% } %>
+            <% } %>
+
+            <div class="book__actions">
+              <a href="/books/<%= book.id %>/edit">Edit</a>
+              <% if (book.openLibraryUrl) { %>
+                <a href="<%= book.openLibraryUrl %>" rel="noopener" target="_blank">Open Library ↗</a>
+              <% } %>
+              <form action="/books/<%= book.id %>/delete" method="POST" class="inline-form" data-confirm="Delete “<%= book.title %>”? This can’t be undone.">
+                <button type="submit" class="link-button link-button--danger">Delete</button>
+              </form>
+            </div>
+          </article>
+        </li>
+      <% }) %>
+    </ol>
+  <% } %>
+<% } %>
+
+<%- include('partials/footer') %>

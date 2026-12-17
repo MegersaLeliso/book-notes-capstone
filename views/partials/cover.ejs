@@ -1,0 +1,14 @@
+<%#
+  Book cover with a fallback. Usage: include('partials/cover', { book, size })
+  The fallback "paper cover" shows when there is no cover URL, and
+  /js/main.js reveals it if the Open Library image fails to load.
+%>
+<div class="cover cover--<%= typeof size !== 'undefined' ? size : 'medium' %>">
+  <% if (book.coverUrl) { %>
+    <img src="<%= book.coverUrl %>" alt="Cover of <%= book.title %>" loading="lazy" decoding="async" data-cover>
+  <% } %>
+  <div class="cover__fallback" <%= book.coverUrl ? 'hidden' : '' %> aria-hidden="true">
+    <span class="cover__title"><%= book.title %></span>
+    <span class="cover__author"><%= book.author %></span>
+  </div>
+</div>
